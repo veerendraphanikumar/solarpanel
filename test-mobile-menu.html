@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Test overlay to see clicks */
+        body.menu-open::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">☀</span>
+                <span class="logo-text">Solar<span>Future</span></span>
+            </a>
+            <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="tel:5551234567" class="nav-phone">(555) 123-4567</a>
+                    <a href="contact.html" class="cta-btn nav-cta">Free Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div style="padding: 200px 20px; text-align: center;">
+        <h1>Mobile Menu Test Page</h1>
+        <p>Resize your browser to less than 900px width to see the mobile menu.</p>
+        <p>Current window width: <span id="width"></span>px</p>
+        <p>Menu status: <span id="status">Closed</span></p>
+        
+        <button onclick="testOpen()" style="padding: 10px 20px; margin: 10px;">Manually Open Menu</button>
+        <button onclick="testClose()" style="padding: 10px 20px; margin: 10px;">Manually Close Menu</button>
+        <button onclick="checkElements()" style="padding: 10px 20px; margin: 10px;">Check Elements</button>
+    </div>
+
+    <script>
+        // Display current width
+        function updateWidth() {
+            document.getElementById('width').textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+
+        // Monitor menu status
+        function updateStatus() {
+            const menu = document.querySelector('.nav-menu');
+            const isOpen = menu && menu.classList.contains('active');
+            document.getElementById('status').textContent = isOpen ? 'OPEN ✓' : 'Closed';
+            document.getElementById('status').style.color = isOpen ? 'green' : 'red';
+        }
+        setInterval(updateStatus, 100);
+
+        // Test functions
+        function testOpen() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            const body = document.body;
+            
+            toggle.classList.add('open');
+            menu.classList.add('active');
+            body.classList.add('menu-open');
+            console.log('Manually opened menu');
+        }
+
+        function testClose() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            const body = document.body;
+            
+            toggle.classList.remove('open');
+            menu.classList.remove('active');
+            body.classList.remove('menu-open');
+            console.log('Manually closed menu');
+        }
+
+        function checkElements() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            const body = document.body;
+            
+            console.log('=== Element Check ===');
+            console.log('Toggle button exists:', !!toggle);
+            console.log('Menu exists:', !!menu);
+            console.log('Body exists:', !!body);
+            console.log('Toggle has "open" class:', toggle?.classList.contains('open'));
+            console.log('Menu has "active" class:', menu?.classList.contains('active'));
+            console.log('Body has "menu-open" class:', body?.classList.contains('menu-open'));
+            console.log('====================');
+            
+            alert('Check console (F12) for details');
+        }
+
+        // Add click listener to body to debug
+        document.body.addEventListener('click', function(e) {
+            console.log('Clicked on:', e.target);
+        });
+    </script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

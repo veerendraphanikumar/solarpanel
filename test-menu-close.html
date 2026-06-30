@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Close Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            padding-top: 100px;
+        }
+        .debug-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 9999;
+            max-width: 300px;
+        }
+        .debug-panel h3 {
+            margin: 0 0 10px 0;
+            color: #0ff;
+        }
+        .debug-panel div {
+            margin: 5px 0;
+        }
+        .status {
+            color: #ff0;
+        }
+        .test-content {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">☀</span>
+                <span class="logo-text">Solar<span>Future</span></span>
+            </a>
+            <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="tel:5551234567" class="nav-phone">(555) 123-4567</a>
+                    <a href="contact.html" class="cta-btn nav-cta">Free Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="test-content">
+        <h1>Mobile Menu Close Test</h1>
+        <p>Resize browser to < 900px width to test mobile menu.</p>
+        
+        <h2>Test Cases:</h2>
+        <ol>
+            <li>Click hamburger icon to open menu</li>
+            <li>Click X icon (transformed hamburger) to close</li>
+            <li>Open menu and click a navigation link</li>
+            <li>Open menu and click outside the menu area</li>
+            <li>Open menu and press Escape key</li>
+        </ol>
+        
+        <h2>Expected Results:</h2>
+        <ul>
+            <li>Menu should slide up smoothly</li>
+            <li>X should transform back to hamburger</li>
+            <li>Body scroll should be restored</li>
+            <li>Menu should be completely hidden</li>
+        </ul>
+        
+        <p>Check the debug panel (bottom right) for real-time status.</p>
+        <p>Also check browser console (F12) for detailed logs.</p>
+    </div>
+
+    <!-- Debug Panel -->
+    <div class="debug-panel">
+        <h3>Debug Info</h3>
+        <div>Menu Status: <span class="status" id="menuStatus">Closed</span></div>
+        <div>Toggle Classes: <span id="toggleClasses">-</span></div>
+        <div>Menu Classes: <span id="menuClasses">-</span></div>
+        <div>Body Classes: <span id="bodyClasses">-</span></div>
+        <div>Aria-Expanded: <span id="ariaExpanded">-</span></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script>
+        // Debug monitor
+        setInterval(() => {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            const body = document.body;
+            
+            if (toggle && menu) {
+                document.getElementById('menuStatus').textContent = 
+                    menu.classList.contains('active') ? 'OPEN' : 'CLOSED';
+                document.getElementById('toggleClasses').textContent = 
+                    toggle.className || 'none';
+                document.getElementById('menuClasses').textContent = 
+                    menu.className || 'none';
+                document.getElementById('bodyClasses').textContent = 
+                    body.className || 'none';
+                document.getElementById('ariaExpanded').textContent = 
+                    toggle.getAttribute('aria-expanded') || 'not set';
+            }
+        }, 100);
+    </script>
+</body>
+</html>

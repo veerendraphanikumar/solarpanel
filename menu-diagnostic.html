@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Diagnostic</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { 
+            margin: 0; 
+            padding-top: 80px;
+            background: #f0f0f0;
+        }
+        .diagnostic-panel {
+            background: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status-item {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .status-ok { background: #d4edda; color: #155724; }
+        .status-error { background: #f8d7da; color: #721c24; }
+        .status-info { background: #d1ecf1; color: #0c5460; }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+        }
+        button:hover { background: #0056b3; }
+        h2 { color: #333; }
+        .menu-preview {
+            border: 2px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Your actual navigation -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">☀</span>
+                <span class="logo-text">Solar<span>Future</span></span>
+            </a>
+            <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="tel:5551234567" class="nav-phone">(555) 123-4567</a>
+                    <a href="contact.html" class="cta-btn nav-cta">Free Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="diagnostic-panel">
+        <h2>🔍 Mobile Menu Diagnostic Tool</h2>
+        
+        <div id="status"></div>
+        
+        <h3>Controls</h3>
+        <button onclick="testOpen()">Force Open Menu</button>
+        <button onclick="testClose()">Force Close Menu</button>
+        <button onclick="runDiagnostic()">Run Full Diagnostic</button>
+        
+        <h3>Menu Content Check</h3>
+        <div class="menu-preview">
+            <div id="menuContent">Checking...</div>
+        </div>
+    </div>
+
+    <script>
+        function updateStatus() {
+            const statusDiv = document.getElementById('status');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            const links = document.querySelectorAll('.nav-links a');
+            const actions = document.querySelector('.nav-actions');
+            
+            let html = '<h3>Real-time Status</h3>';
+            
+            // Width
+            const width = window.innerWidth;
+            html += `<div class="status-info">Window Width: ${width}px</div>`;
+            html += `<div class="${width < 900 ? 'status-ok' : 'status-error'}">
+                Mobile Menu Should Show: ${width < 900 ? 'YES ✓' : 'NO'}</div>`;
+            
+            // Elements exist
+            html += `<div class="${toggle ? 'status-ok' : 'status-error'}">
+                Toggle Button: ${toggle ? 'FOUND ✓' : 'NOT FOUND ✗'}</div>`;
+            html += `<div class="${menu ? 'status-ok' : 'status-error'}">
+                Menu Container: ${menu ? 'FOUND ✓' : 'NOT FOUND ✗'}</div>`;
+            html += `<div class="${links.length > 0 ? 'status-ok' : 'status-error'}">
+                Navigation Links: ${links.length} found ${links.length > 0 ? '✓' : '✗'}</div>`;
+            html += `<div class="${actions ? 'status-ok' : 'status-error'}">
+                Nav Actions: ${actions ? 'FOUND ✓' : 'NOT FOUND ✗'}</div>`;
+            
+            // Menu state
+            if (menu) {
+                const isActive = menu.classList.contains('active');
+                const isOpen = menu.classList.contains('open');
+                const computedStyle = window.getComputedStyle(menu);
+                const transform = computedStyle.transform;
+                const opacity = computedStyle.opacity;
+                const visibility = computedStyle.visibility;
+                
+                html += `<div class="${isActive || isOpen ? 'status-ok' : 'status-info'}">
+                    Menu State: ${isActive || isOpen ? 'OPEN ✓' : 'CLOSED'}</div>`;
+                html += `<div class="status-info">Transform: ${transform}</div>`;
+                html += `<div class="status-info">Opacity: ${opacity}</div>`;
+                html += `<div class="status-info">Visibility: ${visibility}</div>`;
+            }
+            
+            // Toggle state
+            if (toggle) {
+                const isOpen = toggle.classList.contains('open');
+                html += `<div class="${isOpen ? 'status-ok' : 'status-info'}">
+                    Toggle State: ${isOpen ? 'X (open)' : '☰ (closed)'}</div>`;
+            }
+            
+            statusDiv.innerHTML = html;
+        }
+        
+        function showMenuContent() {
+            const menu = document.querySelector('.nav-menu');
+            const contentDiv = document.getElementById('menuContent');
+            
+            if (!menu) {
+                contentDiv.innerHTML = '<strong style="color: red;">Menu not found!</strong>';
+                return;
+            }
+            
+            const links = menu.querySelectorAll('.nav-links a');
+            const phone = menu.querySelector('.nav-phone');
+            const cta = menu.querySelector('.nav-cta');
+            
+            let html = '<strong>Menu Contains:</strong><br><br>';
+            html += `<strong>Links (${links.length}):</strong><br>`;
+            links.forEach((link, i) => {
+                html += `${i + 1}. ${link.textContent} → ${link.href}<br>`;
+            });
+            html += `<br><strong>Phone:</strong> ${phone ? phone.textContent : 'Not found'}<br>`;
+            html += `<strong>CTA:</strong> ${cta ? cta.textContent : 'Not found'}`;
+            
+            contentDiv.innerHTML = html;
+        }
+        
+        function testOpen() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            
+            toggle.classList.add('open');
+            menu.classList.add('active');
+            document.body.classList.add('menu-open');
+            
+            console.log('✓ Forced menu OPEN');
+            updateStatus();
+        }
+        
+        function testClose() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            
+            toggle.classList.remove('open');
+            menu.classList.remove('active');
+            document.body.classList.remove('menu-open');
+            
+            console.log('✓ Forced menu CLOSED');
+            updateStatus();
+        }
+        
+        function runDiagnostic() {
+            console.log('=== RUNNING FULL DIAGNOSTIC ===');
+            
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            const links = document.querySelectorAll('.nav-links li');
+            
+            console.log('1. Toggle button:', toggle);
+            console.log('2. Menu container:', menu);
+            console.log('3. Menu links:', links);
+            console.log('4. Links count:', links.length);
+            
+            if (menu) {
+                const style = window.getComputedStyle(menu);
+                console.log('5. Menu display:', style.display);
+                console.log('6. Menu position:', style.position);
+                console.log('7. Menu top:', style.top);
+                console.log('8. Menu z-index:', style.zIndex);
+                console.log('9. Menu transform:', style.transform);
+                console.log('10. Menu opacity:', style.opacity);
+            }
+            
+            links.forEach((link, i) => {
+                const style = window.getComputedStyle(link);
+                console.log(`Link ${i + 1} display:`, style.display);
+            });
+            
+            console.log('=== DIAGNOSTIC COMPLETE ===');
+            alert('Check the browser console (F12) for detailed results');
+        }
+        
+        // Update status every 500ms
+        setInterval(updateStatus, 500);
+        setInterval(showMenuContent, 500);
+        
+        // Initial run
+        updateStatus();
+        showMenuContent();
+    </script>
+    
+    <script src="mobile-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects - SolarFuture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="solar-showcase">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">☀</span>
+                <span class="logo-text">Solar<span>Future</span></span>
+            </a>
+            <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html" class="active">Projects</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="tel:5551234567" class="nav-phone">(555) 123-4567</a>
+                    <a href="contact.html" class="cta-btn nav-cta">Free Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Solar Projects</h1>
+            <p>Explore our portfolio of successful solar installations</p>
+        </div>
+    </section>
+
+
+
+    <!-- Featured Project -->
+    <section class="featured-project">
+        <div class="container">
+            <div class="featured-badge">Featured Project</div>
+            <div class="featured-content">
+                <div class="featured-image">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop" alt="Featured project">
+                </div>
+                <div class="featured-details">
+                    <h2>Highland Park Residence</h2>
+                    <p class="project-category">Residential Solar Installation</p>
+                    <p class="project-description">A stunning 20kW solar installation on a modern family home. This system generates enough power to cover 100% of the household's energy needs, with excess energy sold back to the grid.</p>
+                    
+                    <div class="project-stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-value">20kW</div>
+                            <div class="stat-label">System Size</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">52</div>
+                            <div class="stat-label">Solar Panels</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">$2,400</div>
+                            <div class="stat-label">Annual Savings</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">25 tons</div>
+                            <div class="stat-label">CO₂ Offset/Year</div>
+                        </div>
+                    </div>
+
+                    <div class="project-highlights">
+                        <h3>Project Highlights</h3>
+                        <ul>
+                            <li>✓ Tesla Powerwall 2 battery storage</li>
+                            <li>✓ Smart energy monitoring system</li>
+                            <li>✓ EV charging station integration</li>
+                            <li>✓ Completed in 2 days</li>
+                            <li>✓ 100% energy independence achieved</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Project Type Filter -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-header">
+                <h2>Browse Projects</h2>
+                <div class="filter-dropdown-wrapper">
+                    <label for="projectFilter" class="filter-label">Filter by Category:</label>
+                    <div class="custom-select">
+                        <select id="projectFilter" class="filter-dropdown" data-filter-control>
+                            <option value="all" selected>All Projects</option>
+                            <option value="residential">Residential Projects</option>
+                            <option value="commercial">Commercial Projects</option>
+                            <option value="industrial">Industrial Projects</option>
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-count-badge">
+                <span class="count-number">9</span> projects found
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="projects-gallery">
+        <div class="container">
+            <h2>Recent Installations</h2>
+            
+            <div class="projects-grid-full">
+                <!-- Project 1 -->
+                <div class="project-card-full" data-category="residential">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500&h=400&fit=crop" alt="Residential project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag">Residential</span>
+                        <h3>Oakwood Family Home</h3>
+                        <p>15kW rooftop solar system with battery backup</p>
+                        <div class="project-specs-row">
+                            <span>🔋 15kW</span>
+                            <span>📍 Oakwood</span>
+                            <span>📅 March 2026</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$42,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card-full" data-category="commercial">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=500&h=400&fit=crop" alt="Commercial project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag commercial">Commercial</span>
+                        <h3>Downtown Office Complex</h3>
+                        <p>100kW commercial solar installation</p>
+                        <div class="project-specs-row">
+                            <span>🔋 100kW</span>
+                            <span>📍 Downtown</span>
+                            <span>📅 February 2026</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$180,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card-full" data-category="residential">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=500&h=400&fit=crop" alt="Residential project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag">Residential</span>
+                        <h3>Lakeside Villa</h3>
+                        <p>18kW premium solar system with smart home integration</p>
+                        <div class="project-specs-row">
+                            <span>🔋 18kW</span>
+                            <span>📍 Lakeside</span>
+                            <span>📅 January 2026</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$48,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card-full" data-category="industrial">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=500&h=400&fit=crop" alt="Industrial project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag industrial">Industrial</span>
+                        <h3>Manufacturing Facility</h3>
+                        <p>250kW industrial solar array</p>
+                        <div class="project-specs-row">
+                            <span>🔋 250kW</span>
+                            <span>📍 Industrial Park</span>
+                            <span>📅 December 2025</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$425,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card-full" data-category="residential">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=400&fit=crop" alt="Residential project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag">Residential</span>
+                        <h3>Suburban Dream Home</h3>
+                        <p>12kW solar system with EV charger</p>
+                        <div class="project-specs-row">
+                            <span>🔋 12kW</span>
+                            <span>📍 Riverside</span>
+                            <span>📅 November 2025</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$35,900</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card-full" data-category="commercial">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&h=400&fit=crop" alt="Commercial project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag commercial">Commercial</span>
+                        <h3>Retail Shopping Center</h3>
+                        <p>75kW commercial rooftop installation</p>
+                        <div class="project-specs-row">
+                            <span>🔋 75kW</span>
+                            <span>📍 Westside</span>
+                            <span>📅 October 2025</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$135,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="project-card-full" data-category="residential">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500&h=400&fit=crop" alt="Residential project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag">Residential</span>
+                        <h3>Mountain View Estate</h3>
+                        <p>22kW premium system with dual battery storage</p>
+                        <div class="project-specs-row">
+                            <span>🔋 22kW</span>
+                            <span>📍 Mountain View</span>
+                            <span>📅 September 2025</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$58,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 8 -->
+                <div class="project-card-full" data-category="commercial">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=500&h=400&fit=crop" alt="Commercial project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag commercial">Commercial</span>
+                        <h3>Tech Startup Campus</h3>
+                        <p>150kW solar installation with monitoring</p>
+                        <div class="project-specs-row">
+                            <span>🔋 150kW</span>
+                            <span>📍 Tech District</span>
+                            <span>📅 August 2025</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$265,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 9 -->
+                <div class="project-card-full" data-category="residential">
+                    <div class="project-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=500&h=400&fit=crop" alt="Residential project">
+                        <div class="project-overlay">
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-tag">Residential</span>
+                        <h3>Coastal Retreat</h3>
+                        <p>16kW solar with hurricane-rated mounting</p>
+                        <div class="project-specs-row">
+                            <span>🔋 16kW</span>
+                            <span>📍 Coastal Area</span>
+                            <span>📅 July 2025</span>
+                        </div>
+                        <div class="project-investment">
+                            <span class="investment-label">Investment:</span>
+                            <span class="investment-amount">$44,500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <h2>Our Collective Impact</h2>
+            <p class="section-subtitle">Together, we're making a difference</p>
+            
+            <div class="impact-stats">
+                <div class="impact-stat">
+                    <div class="impact-icon">⚡</div>
+                    <div class="impact-number">2.5 MW</div>
+                    <div class="impact-label">Total Capacity Installed</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-icon">🌱</div>
+                    <div class="impact-number">3,200 tons</div>
+                    <div class="impact-label">CO₂ Reduced Annually</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-icon">🏠</div>
+                    <div class="impact-number">500+</div>
+                    <div class="impact-label">Homes Powered</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-icon">💰</div>
+                    <div class="impact-number">$1.2M</div>
+                    <div class="impact-label">Customer Savings/Year</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="project-testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-box">
+                    <div class="stars">★★★★★</div>
+                    <p>"The installation was seamless and professional. Our energy bills have dropped by 85%! Best investment we've ever made."</p>
+                    <div class="testimonial-author">
+                        <strong>Jennifer Martinez</strong>
+                        <span>Oakwood Residence</span>
+                    </div>
+                </div>
+                <div class="testimonial-box">
+                    <div class="stars">★★★★★</div>
+                    <p>"SolarFuture handled everything from permits to installation. The system performs even better than projected. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <strong>Robert Chen</strong>
+                        <span>Lakeside Villa</span>
+                    </div>
+                </div>
+                <div class="testimonial-box">
+                    <div class="stars">★★★★★</div>
+                    <p>"Our commercial installation has significantly reduced operating costs. The ROI exceeded our expectations. Professional team!"</p>
+                    <div class="testimonial-author">
+                        <strong>Sarah Thompson</strong>
+                        <span>Downtown Office Complex</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Start Your Solar Project?</h2>
+            <p>Join hundreds of satisfied customers making the switch to clean energy</p>
+            <button class="cta-btn-large" onclick="window.location.href='contact.html'"><span>Get Your Free Quote</span></button>
+        </div>
+    </section>
+
+    <footer class="show-footer">
+        <div class="container show-footer-grid">
+            <div>
+                <h3>SolarFuture</h3>
+                <p>Clean energy solutions for modern homes and businesses.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>info@solarfuture.com</p>
+                <p>(555) 123-4567</p>
+                <p>123 Solar Street, Green City</p>
+            </div>
+        </div>
+        <div class="show-footer-bottom">&copy; 2026 SolarFuture. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script src="projects.js"></script>
+</body>
+</html>

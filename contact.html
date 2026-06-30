@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SolarFuture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="solar-showcase">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">☀</span>
+                <span class="logo-text">Solar<span>Future</span></span>
+            </a>
+            <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="tel:5551234567" class="nav-phone">(555) 123-4567</a>
+                    <a href="contact.html" class="cta-btn nav-cta">Free Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Get in Touch</h1>
+            <p>Let's discuss your solar energy needs</p>
+        </div>
+    </section>
+
+    <!-- Contact Main Section -->
+    <section class="contact-main">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper">
+                    <h2>Request a Free Consultation</h2>
+                    <p>Fill out the form below and our solar experts will contact you within 24 hours</p>
+                    
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Property Address</label>
+                            <input type="text" id="address" name="address" placeholder="Street address">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city">
+                            </div>
+                            <div class="form-group">
+                                <label for="zipcode">Zip Code</label>
+                                <input type="text" id="zipcode" name="zipcode">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="propertyType">Property Type *</label>
+                            <select id="propertyType" name="propertyType" required>
+                                <option value="">Select property type</option>
+                                <option value="residential">Residential - Single Family</option>
+                                <option value="residential-multi">Residential - Multi-Family</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="industrial">Industrial</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceInterest">Service Interest *</label>
+                            <select id="serviceInterest" name="serviceInterest" required>
+                                <option value="">What are you interested in?</option>
+                                <option value="solar-installation">Solar Panel Installation</option>
+                                <option value="battery-storage">Battery Storage System</option>
+                                <option value="ev-charger">EV Charging Station</option>
+                                <option value="maintenance">System Maintenance</option>
+                                <option value="consultation">General Consultation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyBill">Average Monthly Electric Bill</label>
+                            <select id="monthlyBill" name="monthlyBill">
+                                <option value="">Select range</option>
+                                <option value="0-100">$0 - $100</option>
+                                <option value="100-200">$100 - $200</option>
+                                <option value="200-300">$200 - $300</option>
+                                <option value="300-500">$300 - $500</option>
+                                <option value="500+">$500+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timeline">Project Timeline</label>
+                            <select id="timeline" name="timeline">
+                                <option value="">When are you looking to install?</option>
+                                <option value="asap">As soon as possible</option>
+                                <option value="1-3months">1-3 months</option>
+                                <option value="3-6months">3-6 months</option>
+                                <option value="6-12months">6-12 months</option>
+                                <option value="researching">Just researching</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Additional Information</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us more about your project or any questions you have..."></textarea>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="newsletter" id="newsletter">
+                                <span>Yes, I'd like to receive solar tips and special offers via email</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Get Free Quote</button>
+                        <p class="form-note">* Required fields. We respect your privacy and will never share your information.</p>
+                    </form>
+                </div>
+
+                <!-- Contact Info Sidebar -->
+                <div class="contact-info-sidebar">
+                    <div class="contact-info-card">
+                        <h3>Contact Information</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <h4>Phone</h4>
+                                <p>(555) 123-4567</p>
+                                <p class="contact-note">Mon-Fri: 8am-6pm<br>Sat: 9am-4pm</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>info@solarfuture.com</p>
+                                <p class="contact-note">We respond within 24 hours</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <h4>Office Location</h4>
+                                <p>123 Solar Street<br>Green City, CA 90210</p>
+                                <p class="contact-note">Visit by appointment</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">⏰</div>
+                            <div class="contact-details">
+                                <h4>Business Hours</h4>
+                                <p>Monday - Friday: 8:00 AM - 6:00 PM<br>
+                                Saturday: 9:00 AM - 4:00 PM<br>
+                                Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-links-card">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="services.html">View Our Services</a></li>
+                            <li><a href="projects.html">Browse Projects</a></li>
+                            <li><a href="about.html">About Our Company</a></li>
+                            <li><a href="#">Download Brochure (PDF)</a></li>
+                            <li><a href="#">Financing Options</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="emergency-card">
+                        <h3>Emergency Service</h3>
+                        <p>For existing customers with urgent system issues:</p>
+                        <p class="emergency-phone">📞 (555) 911-SOLAR</p>
+                        <p class="emergency-note">24/7 Emergency Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section-contact">
+        <div class="container">
+            <h2>Our Service Area</h2>
+            <p class="section-subtitle">We proudly serve customers across California and neighboring states</p>
+            <div class="map-placeholder">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1200&h=500&fit=crop" alt="Service area map">
+                <div class="map-overlay-text">
+                    <h3>Serving 50+ Cities</h3>
+                    <p>Check if we serve your area</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="contact-faq">
+        <div class="container">
+            <h2>Common Questions</h2>
+            <div class="faq-grid-contact">
+                <div class="faq-card">
+                    <h3>How quickly can I get a quote?</h3>
+                    <p>We provide preliminary quotes within 24 hours of receiving your information. A detailed quote follows after a site assessment.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Is the consultation really free?</h3>
+                    <p>Yes! Our initial consultation and site assessment are completely free with no obligation.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Do you offer financing?</h3>
+                    <p>Absolutely. We offer multiple financing options including $0 down payment plans and competitive interest rates.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>What areas do you serve?</h3>
+                    <p>We serve all of California and select areas in Nevada, Arizona, and Oregon. Contact us to confirm service in your area.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-contact">
+        <div class="container">
+            <h2>Why Choose SolarFuture?</h2>
+            <div class="reasons-grid">
+                <div class="reason-item">
+                    <div class="reason-number">01</div>
+                    <h3>Expert Team</h3>
+                    <p>NABCEP certified installers with 15+ years of experience</p>
+                </div>
+                <div class="reason-item">
+                    <div class="reason-number">02</div>
+                    <h3>Quality Products</h3>
+                    <p>Premium solar panels and equipment from top manufacturers</p>
+                </div>
+                <div class="reason-item">
+                    <div class="reason-number">03</div>
+                    <h3>Best Warranties</h3>
+                    <p>25-year panel warranty and 10-year workmanship guarantee</p>
+                </div>
+                <div class="reason-item">
+                    <div class="reason-number">04</div>
+                    <h3>Full Service</h3>
+                    <p>We handle everything from permits to installation to monitoring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Start Your Solar Journey Today</h2>
+            <p>Take the first step towards energy independence</p>
+            <div class="cta-buttons">
+                <button class="cta-btn-large" onclick="document.getElementById('contactForm').scrollIntoView({behavior: 'smooth'})"><span>Fill Out Form</span></button>
+                <button class="cta-btn-outline" onclick="window.location.href='tel:5551234567'"><span>Call Now</span></button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="show-footer">
+        <div class="container show-footer-grid">
+            <div>
+                <h3>SolarFuture</h3>
+                <p>Clean energy solutions for modern homes and businesses.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>info@solarfuture.com</p>
+                <p>(555) 123-4567</p>
+                <p>123 Solar Street, Green City</p>
+            </div>
+        </div>
+        <div class="show-footer-bottom">&copy; 2026 SolarFuture. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="mobile-menu.js"></script>
+</body>
+</html>

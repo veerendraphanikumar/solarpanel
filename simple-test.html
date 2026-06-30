@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Mobile Menu Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { margin: 0; padding-top: 80px; }
+        .test-area {
+            padding: 40px 20px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        .status {
+            font-size: 24px;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .open { background: #d4edda; color: #155724; }
+        .closed { background: #f8d7da; color: #721c24; }
+        button { 
+            padding: 15px 30px; 
+            font-size: 16px; 
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+        }
+        button:hover { background: #0056b3; }
+        .console-log {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+            text-align: left;
+        }
+        .log-entry { padding: 5px 0; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">☀</span>
+                <span class="logo-text">Solar<span>Future</span></span>
+            </a>
+            <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="tel:5551234567" class="nav-phone">(555) 123-4567</a>
+                    <a href="contact.html" class="cta-btn nav-cta">Free Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="test-area">
+        <h1>🧪 Mobile Menu Test</h1>
+        <p>Resize browser to less than 900px to see mobile menu</p>
+        
+        <div id="status" class="status closed">
+            Menu Status: <strong id="statusText">CLOSED</strong>
+        </div>
+        
+        <div>
+            <p>Window Width: <strong id="width"></strong>px</p>
+            <p>Show Mobile Menu: <strong id="showMobile"></strong></p>
+        </div>
+        
+        <div>
+            <button onclick="forceOpen()">Force Open Menu</button>
+            <button onclick="forceClose()">Force Close Menu</button>
+            <button onclick="clearLogs()">Clear Logs</button>
+        </div>
+        
+        <div class="console-log" id="consoleLogs">
+            <div class="log-entry">Console logs will appear here...</div>
+        </div>
+    </div>
+
+    <script>
+        // Override console.log to show in page
+        const originalLog = console.log;
+        const logsDiv = document.getElementById('consoleLogs');
+        
+        console.log = function() {
+            originalLog.apply(console, arguments);
+            const message = Array.from(arguments).join(' ');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = new Date().toLocaleTimeString() + ' - ' + message;
+            logsDiv.appendChild(entry);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        };
+        
+        function clearLogs() {
+            logsDiv.innerHTML = '<div class="log-entry">Logs cleared.</div>';
+        }
+        
+        // Monitor status
+        setInterval(function() {
+            const menu = document.querySelector('.nav-menu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const isOpen = menu && menu.classList.contains('active');
+            const statusDiv = document.getElementById('status');
+            const statusText = document.getElementById('statusText');
+            
+            if (isOpen) {
+                statusDiv.className = 'status open';
+                statusText.textContent = 'OPEN ✓';
+            } else {
+                statusDiv.className = 'status closed';
+                statusText.textContent = 'CLOSED';
+            }
+            
+            // Show width
+            document.getElementById('width').textContent = window.innerWidth;
+            document.getElementById('showMobile').textContent = window.innerWidth < 900 ? 'YES' : 'NO';
+        }, 100);
+        
+        // Force functions
+        function forceOpen() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            
+            toggle.classList.add('open');
+            menu.classList.add('active');
+            document.body.classList.add('menu-open');
+            
+            console.log('FORCED OPEN');
+        }
+        
+        function forceClose() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const menu = document.querySelector('.nav-menu');
+            
+            toggle.classList.remove('open');
+            menu.classList.remove('active');
+            document.body.classList.remove('menu-open');
+            
+            console.log('FORCED CLOSED');
+        }
+        
+        // Track clicks
+        document.addEventListener('click', function(e) {
+            console.log('Click detected on:', e.target.tagName, e.target.className);
+        });
+    </script>
+    
+    <script src="mobile-menu.js"></script>
+</body>
+</html>
